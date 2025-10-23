@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Résilience & Transition — Numéro spécial 2055</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root{--bg:#f6f7f9;--card:#ffffff;--muted:#6b7280;--accent:#ffcc33;--accent-2:#2b8aef}
+    *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{margin:0;background:var(--bg);color:#0f172a}
+    header{background:linear-gradient(90deg, #dbe9ff, #f3f6ff);padding:44px 20px 64px;border-bottom:1px solid #e6e9ef;transition: background 0.3s ease;}
+    .container{max-width:1100px;margin:0 auto}
+    h1{margin:0;font-size:32px}
+    p.lead{color:var(--muted);margin-top:10px;max-width:70%}
+    nav{margin-top:18px;display:flex;gap:12px;flex-wrap: wrap;}
+    .btn{background:var(--accent-2);color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600;transition: all 0.3s ease; display: inline-block;}
+    .btn:hover{filter: brightness(110%);}
+    main{padding:28px 20px}
+    .grid{display:grid;gap:20px}
+    .two{grid-template-columns:1fr 420px}
+    .three{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.06);transition: all 0.3s ease;}
+    .card:hover{box-shadow:0 8px 22px rgba(15,23,42,0.12);}
+    .muted{color:var(--muted);font-size:14px}
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    /* timeline */
+    .timeline{padding:12px}
+    .timeline li{margin:8px 0}
+    /* special articles grid */
+    #special-articles .cards{grid-template-columns:repeat(2,1fr);gap:20px}
+    #special-articles .card img{width:100%;height:140px;object-fit:cover;border-radius:12px;margin-bottom:12px;}
+    /* Special articles text improvement */
+    #special-articles .card p {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+    footer{padding:28px 20px;background:#fff;margin-top:36px;border-top:1px solid #e8edf5}
+    @media (max-width:900px){
+      .two{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      p.lead{max-width:100%}
+      #special-articles .cards{grid-template-columns:1fr}
+    }
+    /* New flex container for header logo and title */
+    .header-flex {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-flex">
+      <img src="Unknown.jpeg" alt="Logo Recyclage" style="height:50px;margin-right:12px;vertical-align:middle;">
+      <h1>Résilience & Transition — Numéro spécial • 2055</h1>
+    </div>
+    <div class="container">
+      <p class="lead">Nous sommes en 2055. Ce numéro célèbre les 30 ans d'actions et d'innovations (2025–2035) qui ont transformé la planète : écologie, technologie, société. Explore les articles, graphiques et témoignages ci‑dessous.</p>
+      <nav>
+        <a class="btn" href="#timeline">Timeline</a>
+        <a class="btn" href="#articles">Articles</a>
+        <a class="btn" href="#special-articles">Articles spéciaux</a>
+        <a class="btn" href="#temoignages">Voix de la Transition</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- À la une -->
+    <section style="margin-top:0;">
+      <div class="card" style="max-width:1100px; margin:0 auto; padding:16px;">
+        <h2>À la une — La décennie qui a tout changé</h2>
+        <p class="muted">Récit rétrospectif : comment 2025–2035 ont préparé le monde de 2055.</p>
+        <p>Durant ces dix années, des réformes politiques, des ruptures technologiques et des mouvements citoyens ont convergé. Les villes se sont repensées, l'énergie s'est décentralisée, et de nouvelles solidarités se sont tissées.</p>
+      </div>
+    </section>
+
+    <!-- Timelines -->
+    <section style="margin-top:24px;">
+      <div class="card" style="max-width:1100px; margin:0 auto; padding:16px;">
+        <div style="display: flex; flex-direction: column; gap: 32px;">
+          <div>
+            <h3 id="timeline">Émissions de CO₂ : 2025–2055</h3>
+            <canvas id="co2Chart" height="140"></canvas>
+            <p class="muted" style="margin-top:8px">
+              Les émissions mondiales de CO₂ ont fortement diminué, passant de 36 à 13 Gt en 30 ans grâce à la décarbonation rapide de l’énergie et à la transformation des modes de vie.
+            </p>
+          </div>
+          <div>
+            <h3>Bilan carbone global : 2025–2055</h3>
+            <canvas id="carbonChart" height="140"></canvas>
+            <p class="muted" style="margin-top:8px">
+              Le bilan carbone global, indexé à 100 en 2025, a été réduit de plus de moitié, reflétant l’efficacité des politiques climatiques et des innovations technologiques.
+            </p>
+          </div>
+          <div>
+            <h3>Engagement citoyen : 2025–2055</h3>
+            <canvas id="citizenChart" height="140"></canvas>
+            <p class="muted" style="margin-top:8px">
+              L’engagement citoyen a progressé de 25 % à 98 %, illustrant une mobilisation massive pour la transition écologique et la solidarité.
+            </p>
+          </div>
+          <div>
+            <h3>Évolution de la température mondiale (2025–2055)</h3>
+            <canvas id="tempChart" height="140"></canvas>
+            <p class="muted" style="margin-top:8px">
+              Malgré les efforts, la température moyenne globale a continué d’augmenter, mais la hausse s’est fortement ralentie après 2040, témoignant de l’impact positif des actions entreprises.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Voix de la Transition -->
+    <section id="temoignages" style="margin-top:36px;">
+      <div class="card" style="max-width:1100px; margin:0 auto; padding:16px; background:#eef5ff; border-radius:12px;">
+        <h2 style="margin-top:0">Voix de la Transition</h2>
+        <div>
+          <h3 style="margin-bottom:12px;">Témoignages de citoyens</h3>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom:28px;">
+            <div class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+              <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="portrait citoyenne" style="width:60px;height:60px;border-radius:50%;margin-bottom:10px;">
+              <strong>Claire Dubois</strong>
+              <span class="muted">Lille</span>
+              <blockquote style="margin:10px 0 0 0; font-size:15px; color:#21314a;">« Participer aux chantiers citoyens m’a permis de voir concrètement le changement dans mon quartier. »</blockquote>
+            </div>
+            <div class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="portrait citoyen" style="width:60px;height:60px;border-radius:50%;margin-bottom:10px;">
+              <strong>Malik Ben Saïd</strong>
+              <span class="muted">Marseille</span>
+              <blockquote style="margin:10px 0 0 0; font-size:15px; color:#21314a;">« En 2040, j’ai créé une coopérative d’énergie locale. Aujourd’hui, tout le quartier est autonome ! »</blockquote>
+            </div>
+            <div class="card" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+              <img src="https://randomuser.me/api/portraits/men/44.jpg" alt="portrait citoyen" style="width:60px;height:60px;border-radius:50%;margin-bottom:10px;">
+              <strong>Jean-Pierre Martin</strong>
+              <span class="muted">Nantes</span>
+              <blockquote style="margin:10px 0 0 0; font-size:15px; color:#21314a;">« Mes enfants respirent mieux et jouent dans des rues végétalisées. Je n’aurais jamais cru cela possible en 2025. »</blockquote>
+            </div>
+          </div>
+          <h3 style="margin-bottom:12px;">Témoignages de politiciens</h3>
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px;">
+            <div class="card" style="display: flex; gap: 16px; align-items: flex-start;">
+              <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="portrait politicienne" style="width:66px;height:66px;border-radius:50%;">
+              <div>
+                <strong>Élise Laurent</strong>
+                <span class="muted" style="display:block;margin-bottom:7px;">Première ministre (2035–2042)</span>
+                <blockquote style="margin:0; font-size:16px; color:#21314a;">« Les années 2030 ont été décisives. Nous avons osé changer les règles pour que chaque citoyen devienne acteur de la transition. La solidarité a été notre plus grande force. »</blockquote>
+              </div>
+            </div>
+            <div class="card" style="display: flex; gap: 16px; align-items: flex-start;">
+              <img src="https://randomuser.me/api/portraits/men/17.jpg" alt="portrait politicien" style="width:66px;height:66px;border-radius:50%;">
+              <div>
+                <strong>André Morel</strong>
+                <span class="muted" style="display:block;margin-bottom:7px;">Ministre de l’Écologie (2046–2052)</span>
+                <blockquote style="margin:0; font-size:16px; color:#21314a;">« En 2050, notre pays a franchi le cap de la neutralité carbone. Ce succès est le fruit d’une mobilisation collective et d’une vision partagée sur trente ans. »</blockquote>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Articles section -->
+    <section id="articles" style="margin-top:24px">
+      <div class="card" style="max-width:1100px; margin:0 auto; padding:16px;">
+        <h2>Choix d'articles</h2>
+        <div style="display:grid;gap:12px;margin-top:12px">
+          <article class="card">
+            <h3>Explorations à venir</h3>
+            <p class="muted">Articles variés à découvrir dans la section spéciale.</p>
+            <p>Pour découvrir plus d'articles spéciaux sur la transition écologique, technologique et sociale, rendez-vous dans la section « Articles spéciaux » ci-dessous.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Articles section -->
+    <section id="special-articles" style="margin-top:36px">
+      <div class="card" style="max-width:1100px; margin:0 auto; padding:16px;">
+        <h2>Articles spéciaux</h2>
+        <div class="cards" style="margin-top:16px">
+        <article class="card">
+          <img src="Unknown1.jpeg" alt="centrale à fusion">
+          <strong>La fusion commerciale : 2031</strong>
+          <p class="muted">Une révolution énergétique</p>
+          <p>En 2031, la première centrale à fusion industrielle a été mise en service, marquant une étape majeure dans la production d'énergie propre et illimitée. Cette avancée a bouleversé les marchés énergétiques mondiaux, réduisant la dépendance aux combustibles fossiles et ouvrant la voie à une nouvelle ère énergétique durable.</p>
+          <p>Cette technologie a mobilisé des acteurs publics et privés à l’échelle internationale, catalysant des investissements massifs en recherche et développement. Les innovations issues de cette centrale ont également permis la création d'emplois hautement qualifiés et ont stimulé la croissance verte dans plusieurs régions du monde.</p>
+        </article>
+
+        <article class="card">
+          <img src="villes-eponges-credits-pictet.jpg" alt="ville-éponge">
+          <strong>Villes-éponge</strong>
+          <p class="muted">Résilience urbaine face aux inondations</p>
+          <p>Les quartiers transformés en villes-éponge ont permis d'absorber les eaux des fortes pluies et inondations extrêmes. Grâce à des infrastructures vertes et des systèmes de gestion innovants, ces espaces urbains résilients protègent les populations tout en améliorant la qualité de vie.</p>
+          <p>Ces projets ont impliqué une collaboration étroite entre urbanistes, écologistes et communautés locales, favorisant une approche participative. L'intégration de zones humides artificielles et de toitures végétalisées a aussi contribué à la biodiversité urbaine et à la réduction des îlots de chaleur.</p>
+        </article>
+
+        <article class="card">
+          <img src="Unknown3.jpeg" alt="taxe carbone">
+          <strong>Accord de Dakar (2027) : la taxe carbone universelle</strong>
+          <p class="muted">Un tournant politique global</p>
+          <p>En 2027, l'Accord de Dakar a instauré une taxe carbone universelle, finançant des projets de transition dans les pays vulnérables. Malgré des controverses, ce mécanisme a permis un financement massif des infrastructures résilientes et a favorisé une coopération internationale renforcée.</p>
+          <p>Cette taxe a encouragé les entreprises à adopter des pratiques plus durables et a facilité le transfert technologique vers les pays en développement. Elle a aussi renforcé la transparence financière et permis une meilleure responsabilisation des acteurs économiques face aux enjeux climatiques.</p>
+        </article>
+
+        <article class="card">
+          <img src="une-drone-ambulance.jpeg" alt="drones ambulances">
+          <strong>Drones-ambulances : sauver les zones isolées</strong>
+          <p class="muted">Technologie au service de la santé</p>
+          <p>Depuis 2032, des flottes de drones-ambulances autonomes desservent les zones isolées, réduisant drastiquement les délais d'intervention médicale. Cette innovation a sauvé de nombreuses vies en connectant efficacement les communautés éloignées aux soins d'urgence.</p>
+          <p>Les drones sont équipés de technologies avancées pour le transport sécurisé de médicaments et d'équipements, et leur déploiement a été soutenu par des partenariats entre gouvernements, ONG et entreprises technologiques. Ce système a également amélioré la résilience sanitaire en cas de catastrophes naturelles.</p>
+        </article>
+
+        <article class="card">
+          <img src="tortue_gettyimages-1141999585_1.webp" alt="dépollution des océans">
+          <strong>Dépollution des océans</strong>
+          <p class="muted">Lutte contre la pollution marine</p>
+          <p>Des technologies avancées ont été déployées pour extraire les plastiques et polluants des océans. Ces initiatives ont permis de restaurer la biodiversité marine et d'améliorer la santé des écosystèmes, contribuant à une meilleure résilience planétaire.</p>
+          <p>Ces efforts ont impliqué des collaborations internationales et l'utilisation de drones sous-marins, de filets intelligents et de filtres innovants. La sensibilisation accrue des populations et la réglementation stricte ont également renforcé l'impact positif sur la qualité des mers.</p>
+        </article>
+
+        <article class="card">
+          <img src="Operation-of-microgrid-system-1.jpg" alt="micro-grids">
+          <strong>Micro-grids : énergie décentralisée</strong>
+          <p class="muted">Autonomie énergétique locale</p>
+          <p>Le déploiement de micro-grids a permis aux quartiers et communautés de produire et gérer leur propre énergie renouvelable. Cette autonomie a renforcé la résilience énergétique et favorisé l’intégration des énergies propres dans le quotidien.</p>
+          <p>Ces réseaux locaux ont encouragé l’innovation dans le stockage d’énergie et la gestion intelligente, tout en réduisant les pertes liées au transport. Ils ont aussi favorisé l'inclusion sociale en permettant l'accès à l'énergie dans des zones auparavant isolées.</p>
+        </article>
+
+        <article class="card">
+          <img src="Unknown4.jpeg" alt="revenu climatique universel">
+          <strong>Revenu climatique universel</strong>
+          <p class="muted">Soutien social et écologique</p>
+          <p>Instauré pour compenser les impacts du changement climatique, ce revenu universel a permis de soutenir les populations vulnérables tout en encourageant des comportements durables. Il a renforcé la cohésion sociale dans un contexte de transition.</p>
+          <p>Ce dispositif a été financé par des mécanismes innovants, incluant une taxation écologique, et a favorisé l’éducation environnementale. Il a aussi permis de réduire les inégalités et de stimuler des initiatives locales de développement durable.</p>
+        </article>
+
+        <article class="card">
+          <img src="Unknown5.jpeg" alt="IA citoyenne">
+          <strong>IA citoyenne</strong>
+          <p class="muted">Participation et gouvernance</p>
+          <p>Les intelligences artificielles citoyennes ont été intégrées dans les processus démocratiques, facilitant la consultation et la participation publique. Cette innovation a amélioré la transparence et l’efficacité des décisions politiques.</p>
+          <p>Ces IA ont permis d'analyser rapidement de grandes quantités de données publiques et de recueillir des avis citoyens en temps réel, renforçant ainsi la légitimité des décisions. Elles ont aussi aidé à anticiper les impacts sociaux et environnementaux des politiques.</p>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=60" alt="base lunaire">
+          <strong>Base lunaire</strong>
+          <p class="muted">Exploration spatiale avancée</p>
+          <p>La création d'une base lunaire a marqué un tournant dans l'exploration spatiale, ouvrant la voie à des missions de longue durée et à l'étude approfondie de notre satellite naturel. Cette avancée a stimulé la recherche scientifique et technologique.</p>
+          <p>La base a été conçue pour être autonome et durable, intégrant des technologies de recyclage de l'eau et de production d'énergie renouvelable. Elle a également favorisé la coopération internationale et la formation de nouvelles générations d’astronautes et chercheurs.</p>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=60" alt="vie sur Vénus">
+          <strong>Découverte de vie sur Vénus</strong>
+          <p class="muted">Une avancée scientifique majeure</p>
+          <p>En 2034, des traces de vie microbienne ont été détectées dans l’atmosphère de Vénus, remettant en question nos connaissances sur la vie extraterrestre et stimulant de nouvelles recherches en astrobiologie.</p>
+          <p>Cette découverte a mobilisé la communauté scientifique mondiale, déclenchant des missions spatiales spécialisées et des collaborations interdisciplinaires. Elle a aussi suscité un intérêt renouvelé pour la recherche de vie dans d'autres environnements extrêmes.</p>
+        </article>
+
+        <article class="card">
+          <img src="shutterstock_1322756405.jpg" alt="téléportation quantique">
+          <strong>Téléportation quantique</strong>
+          <p class="muted">Innovation futuriste</p>
+          <p>Les premiers succès dans la téléportation quantique ont ouvert des perspectives inédites pour la communication et le transfert d'informations, posant les bases d'une révolution dans les technologies de l'information.</p>
+          <p>Cette technologie a été développée grâce à des avancées en physique quantique et en cryptographie, permettant des communications ultra-sécurisées. Elle promet également des applications futures dans le calcul quantique et les réseaux décentralisés.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p style="text-align:center;color:var(--muted)">© 2055 Résilience & Transition. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Nouvelle timeline 2025–2055 (11 points)
+    const years = [
+      '2025', '2028', '2031', '2034', '2037', '2040', '2043', '2046', '2049', '2052', '2055'
+    ];
+
+    // Données réalistes mises à jour
+    // Émissions CO₂ (en Gt)
+    const co2Data = [36, 34.8, 33.1, 30.5, 28.0, 25.2, 22.5, 20.0, 17.8, 15.3, 13.0];
+    // Bilan carbone global (indice)
+    const carbonData = [100, 96, 91, 85, 78, 70, 63, 57, 51, 46, 42];
+    // Engagement citoyen (%)
+    const citizenData = [25, 32, 40, 51, 63, 72, 80, 87, 91, 95, 98];
+    // Température moyenne globale (°C au-dessus de l’ère préindustrielle)
+    const tempData = [1.25, 1.30, 1.38, 1.45, 1.52, 1.56, 1.58, 1.60, 1.61, 1.62, 1.63];
+
+    const co2Ctx = document.getElementById('co2Chart').getContext('2d');
+    const co2Chart = new Chart(co2Ctx, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [{
+          label: 'Émissions CO₂ (Gt)',
+          data: co2Data,
+          borderColor: '#ff5733',
+          backgroundColor: 'rgba(255,87,51,0.15)',
+          fill: true,
+          tension: 0.3,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {boxWidth: 12, padding: 16}
+          },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+          }
+        },
+        interaction: {
+          mode: 'nearest',
+          axis: 'x',
+          intersect: false
+        },
+        scales: {
+          x: {
+            title: {display: true, text: 'Année'},
+            grid: {color: '#f0f0f0'}
+          },
+          y: {
+            min: 0,
+            max: 40,
+            ticks: {stepSize: 5},
+            title: {display: true, text: 'Gigatonnes (Gt)'},
+            grid: {color: '#f0f0f0'}
+          }
+        }
+      }
+    });
+
+    const carbonCtx = document.getElementById('carbonChart').getContext('2d');
+    const carbonChart = new Chart(carbonCtx, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [{
+          label: 'Bilan carbone global (indice)',
+          data: carbonData,
+          borderColor: '#3385ff',
+          backgroundColor: 'rgba(51,133,255,0.15)',
+          fill: true,
+          tension: 0.3,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {boxWidth: 12, padding: 16}
+          },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+          }
+        },
+        interaction: {
+          mode: 'nearest',
+          axis: 'x',
+          intersect: false
+        },
+        scales: {
+          x: {
+            title: {display: true, text: 'Année'},
+            grid: {color: '#f0f0f0'}
+          },
+          y: {
+            min: 0,
+            max: 110,
+            ticks: {stepSize: 10},
+            title: {display: true, text: 'Indice'},
+            grid: {color: '#f0f0f0'}
+          }
+        }
+      }
+    });
+
+    const citizenCtx = document.getElementById('citizenChart').getContext('2d');
+    const citizenChart = new Chart(citizenCtx, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [{
+          label: 'Engagement citoyen (%)',
+          data: citizenData,
+          borderColor: '#33cc33',
+          backgroundColor: 'rgba(51,204,51,0.15)',
+          fill: true,
+          tension: 0.3,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {boxWidth: 12, padding: 16}
+          },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+          }
+        },
+        interaction: {
+          mode: 'nearest',
+          axis: 'x',
+          intersect: false
+        },
+        scales: {
+          x: {
+            title: {display: true, text: 'Année'},
+            grid: {color: '#f0f0f0'}
+          },
+          y: {
+            min: 0,
+            max: 100,
+            ticks: {stepSize: 10},
+            title: {display: true, text: 'Pourcentage (%)'},
+            grid: {color: '#f0f0f0'}
+          }
+        }
+      }
+    });
+
+    // Nouvelle timeline : Température moyenne globale (2025–2055)
+    const tempCtx = document.getElementById('tempChart').getContext('2d');
+    const tempChart = new Chart(tempCtx, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [{
+          label: 'Température moyenne globale (°C)',
+          data: tempData,
+          borderColor: '#ff9933',
+          backgroundColor: 'rgba(255,153,51,0.15)',
+          fill: true,
+          tension: 0.3,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {boxWidth: 12, padding: 16}
+          },
+          tooltip: {
+            mode: 'index',
+            intersect: false,
+          }
+        },
+        interaction: {
+          mode: 'nearest',
+          axis: 'x',
+          intersect: false
+        },
+        scales: {
+          x: {
+            title: {display: true, text: 'Année'},
+            grid: {color: '#f0f0f0'}
+          },
+          y: {
+            min: 1.2,
+            max: 1.7,
+            ticks: {stepSize: 0.1},
+            title: {display: true, text: '°C au-dessus de l’ère préindustrielle'},
+            grid: {color: '#f0f0f0'}
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
